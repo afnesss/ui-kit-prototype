@@ -60,13 +60,13 @@
   --ring: var(--cc-brand-blue);     /* << focus ring */
   --radius: var(--cc-radius-control);
 
-  /* Grafy — ve světlém skinu neutrální škála (tmavý→světlý), brand
-     barvy přijdou až v .dark. Drž pořadí od nejvýraznější po neutrální. */
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* Grafy — pastelové řady, shodné ve světlém i tmavém režimu. */
+  --chart-1: #d8b4e6;
+  --chart-2: #aecbf2;
+  --chart-3: #a9ded3;
+  --chart-4: #f3d39e;
+  --chart-5: #c7baea;
+  --chart-6: #c5cadb;
 
   /* Sidebar tokeny */
   --sidebar: var(--cc-sidebar);
@@ -117,11 +117,12 @@
   --border: #22344e;
   --input: #2a3f5c;
   --ring: var(--cc-brand-blue);
-  --chart-1: var(--cc-brand-blue);
-  --chart-2: var(--cc-brand-violet);
-  --chart-3: var(--cc-brand-cyan);
-  --chart-4: var(--cc-brand-green);
-  --chart-5: #93a5c1;
+  --chart-1: #d8b4e6;
+  --chart-2: #aecbf2;
+  --chart-3: #a9ded3;
+  --chart-4: #f3d39e;
+  --chart-5: #c7baea;
+  --chart-6: #c5cadb;
   --cc-shadow-card: 0 7px 24px rgb(0 0 0 / 35%);
   --cc-shadow-hover: 0 14px 36px rgb(0 0 0 / 45%);
   --sidebar: var(--cc-sidebar-deep);

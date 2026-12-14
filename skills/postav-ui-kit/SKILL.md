@@ -35,7 +35,10 @@ při blokující nejasnosti se zeptej. Odhady ze snímků označ.
 
 Bez vlastních podkladů použij CareCloud režim:
 
-- `../../guide/carecloud/06-design-zasady.md` — výchozí design manuál, také vzor struktury.
+- `../../guide/carecloud/` — výchozí design guide, také vzor struktury:
+  brand vrstva `01-znacka.md` až `05-pohyb-a-grafy.md` (značka, barvy,
+  typografie, vizuální jazyk, pohyb a grafy) a stavební vrstva
+  `00-system.md`, `06-layout.md` až `10-pravidla.md`.
 - `../../guide/templates/skin-template.css` — tokenová struktura CareCloud.
 - `../../guide/templates/brandbook.md` — kostra brandbooku; značky `<<` vyplň ověřenými
   hodnotami, chybějící údaje přiznej, nevymýšlej logo nebo pravidla značky.
@@ -54,9 +57,10 @@ Přizpůsob existujícímu projektu. Nový samostatný kit má nejméně:
 ```text
 ui-kit/
   guide/brandbook.md
-  guide/design-zasady.md
-  guide/*.md              # tematické soubory — systém, layout, formuláře,
-                          # data a stavy, překryvky, pohyb, pravidla
+  guide/*.md              # brand soubory — značka, barvy, typografie,
+                          # vizuální jazyk, pohyb a grafy
+  guide/*.md              # stavební soubory — systém, layout, formuláře,
+                          # data a stavy, překryvky, pravidla
   theme.css
   src/components/*.tsx
   src/index.ts

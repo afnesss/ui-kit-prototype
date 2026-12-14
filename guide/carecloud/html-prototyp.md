@@ -15,4 +15,19 @@ Výstupem je HTML podstránka projektového webu načítaná přes HTTP nebo HTT
 - Zachovej navigaci, fokus, stavy a interakce se zřetelnými mock daty.
   Přípravu rozcestníku a verzování importů obstará `prepare` nebo `publish`.
 
+## Brand pravidla pro prototypy
+
+Prototypy jsou webové plochy — kromě aplikačních obrazovek na nich platí
+brand vrstva guide (`01-znacka.md` až `05-pohyb-a-grafy.md`):
+
+- Hero a úvodní sekcí používej dvoubarevné nadpisy (inkoust + přechod
+  `var(--cc-gradient)`), krátký doprovodný popisek ve verzálkách a jedno
+  hlavní CTA — viz `03-typografie.md`.
+- Obrazové kompozice v hero sekcích řídí vzory O1–O6 z `04-vizualni-jazyk.md`;
+  obrázky O1–O5 neztmavuj, u O6 jen jas 78 %.
+- Marketingová tlačítka (hero CTA) používají primární přechod nebo plnou
+  brand variantu; aplikační ovládání zůstává na sémantických variantách
+  kitu — viz `02-barvy.md`.
+- Grafy v prototypech používají pastelové řady z `05-pohyb-a-grafy.md`.
+
 Publikování a ověření řídí `../../skills/publikuj-web/SKILL.md`.

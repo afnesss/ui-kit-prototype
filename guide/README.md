@@ -16,10 +16,17 @@ vůči pracovnímu adresáři zákaznického projektu.
 
 ## Obsah
 
-- `carecloud/00-system.md` až `06-design-zasady.md` — CareCloud guide:
-  systém a tokeny, layout, formuláře, data, překryvky, pravidla
-  s checklistem a design zásady. Jde o doslovnou kopii guide UI kitu;
+- `carecloud/00-system.md` až `10-pravidla.md` — CareCloud guide
+  ve dvou skupinách. **Brand vrstva** `01-znacka.md` až `05-pohyb-a-grafy.md`:
+  značka a logo, barvy a kontrasty, typografie a nadpisy, vizuální jazyk,
+  pohyb a grafy. **Stavební vrstva** `00-system.md`, `06-layout.md` až
+  `10-pravidla.md`: systém a tokeny, layout, formuláře, data, překryvky,
+  pravidla s checklistem. Jde o doslovnou kopii guide UI kitu;
   příklady popisují použití kitu v aplikaci.
+  Čtení pro stavbu aplikace: `00-system.md` → `10-pravidla.md` → tematicky
+  layout/formuláře/data/překryvky. Čtení pro webové a hero plochy
+  prototypů: brand vrstva `01`–`05` + sekce marketingových ploch
+  v `06-layout.md` a `html-prototyp.md`.
 - `carecloud/html-prototyp.md` — čím se guide liší v HTML stránce online projektu. Při HTML prototypování ho čti vždy
   a při rozporu mu dej přednost.
 - `templates/brandbook.md` — prázdná kostra k vyplnění, ne hotový brandbook.
@@ -38,7 +45,7 @@ není kompletní instalace tohoto pluginu.
 
 ## Údržba (pro správce pluginu)
 
-Soubory `carecloud/0*.md` se v pluginu needitují. Zdrojem pravdy je guide
+Soubory `carecloud/0*.md` a `carecloud/1*.md` se v pluginu needitují. Zdrojem pravdy je guide
 UI kitu (`ui-kit-docs/guide/` v monorepu). Po jeho změně spusť v kořeni
 pluginu `npm run sync-guide` a výsledek commitni; `npm run validate-plugin`
 shodu hlídá, kdykoli je zdroj dostupný. Plugin tak nese vlastní kopii

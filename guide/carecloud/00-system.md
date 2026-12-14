@@ -39,6 +39,12 @@ Pravidla:
 - Nový skin = přepsání `--cc-*` (případně sémantických tokenů) ve vlastním `:root` za importem `theme.css`. Komponenty se nemění.
 - Dark režim se zapíná třídou `.dark` na libovolném rodiči; tokeny pro dark jsou v `.dark` bloku `theme.css`.
 
+## Brand zdroje
+
+- Pravidla značky (hlas, logo, vizuální jazyk) popisují `01-znacka.md` až `05-pohyb-a-grafy.md`; vycházejí z brand manuálu CareCloud. Manuál je zdroj systému a pravidel — **platné hodnoty** (paleta, fonty, délky pohybu) jsou ale vždy z `theme.css`, nikoli z manuálu.
+- Fonty kitu jsou `--font-sans` (Geist Sans) a `--font-mono`; načítání řeší konzument. Manuálové rodiny (Plus Jakarta Sans, Inter) jsou součást brand předlohy, ne produktového skinu.
+- Jediná hodnota přebíraná z manuálu jako závazná: pastelové řady grafové palety — viz `05-pohyb-a-grafy.md`.
+
 ## Utility
 
 - `cn(...)` — `clsx` + `tailwind-merge`; používej pro skládání `className`, deduplikuje konfliktní třídy.
@@ -62,6 +68,6 @@ Pravidla:
 ## Základní pravidla
 
 - Uživatelské texty jsou česky, včetně `aria-label` a placeholderů.
-- Ikony pouze z `lucide-react`; v tlačítkách s textem používej `data-icon="inline-start"` / `inline-end`.
-- Motion řídí tokeny `--cc-motion-fast/base/slow` a `--cc-ease`; `prefers-reduced-motion` je vyřešené globálně v `theme.css`.
+- Ikony pouze z `lucide-react` — přímo, nebo přes `Icon` z kitu; velikosti, barvy a přístupnost viz `04-vizualni-jazyk.md`, povinnost ikony v ovládání viz `10-pravidla.md`. V tlačítkách s textem používej `data-icon="inline-start"` / `inline-end`.
+- Pohyb: délky, křivky a `prefers-reduced-motion` viz `05-pohyb-a-grafy.md` (jediný zdroj pravidel).
 - Nepřidávej paralelní komponenty — nejdřív hledej v `ui`, potom ve `web/components/ui`.

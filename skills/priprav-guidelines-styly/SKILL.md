@@ -58,15 +58,16 @@ přebírej z `../../guide/carecloud/`; kostru brandbooku z
 
 - `brandbook.md` — značka: barvy, typografie, tón, ikonografie, doložená
   pravidla loga, sekce rozhodnutí a rozporů.
-- `design-zasady.md` — vzhled a chování: barvy a role, typografie,
-  komponenty a varianty, překryvky, layout, hustota, pohyb.
-- Tematické soubory podle potřeby projektu — systém a tokeny, layout
+- Brand soubory podle vzoru — značka a logo, barvy a kontrasty,
+  typografie a nadpisy, vizuální jazyk (motivy, ikony, obrázky),
+  pohyb a grafy.
+- Stavební soubory podle potřeby projektu — systém a tokeny, layout
   a stavba stránek, formuláře a vstupy, data/seznamy/stavy, překryvky
-  a zpětná vazba, pohyb, pravidla a checklist pro novou obrazovku.
+  a zpětná vazba, pravidla a checklist pro novou obrazovku.
   Pořadí čísluj jako vzor (`00-…`), tam kde dává smysl.
 
-Každá oblast musí být pokrytá; u velmi malého kitu lze tematické soubory
-sloučit do sekcí `design-zasady.md`, pokrytí ale zůstává.
+Každá oblast musí být pokrytá; u velmi malého kitu lze brand i stavební
+soubory sloučit do jednoho souboru design zásad, pokrytí ale zůstává.
 
 ## Pravidla obsahu
 
