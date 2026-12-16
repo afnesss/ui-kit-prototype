@@ -3,9 +3,10 @@ import { spawnSync } from 'node:child_process';
 import { versionProjectAssets } from './asset-version.mjs';
 import { createInterface } from 'node:readline/promises';
 import { discoverProjects, slugPattern, validateProject } from './discovery.mjs';
-import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, rmdir, writeFile } from 'node:fs/promises';
+import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
+import { renderReport } from './report.mjs';
 import { compareProjectFiles, keychainService, verifyHostingRoot, publishCatalog, publishProject, pullProject, readCatalog, recoverProject, validateSftpConfig, withPublishLock } from './transport.mjs';
 
 const publicUrl = 'https://ui-kits.jakubpexa.cz/';
@@ -39,8 +40,10 @@ async function init(dir, project) {
   }
 }
 
+const reportSuffix = '-report.html';
+
 function listing(title, links, home = '') {
-  const items = links.map(([href, label]) => `        <li><a href="${escape(href)}">${escape(label)}</a></li>`).join('\n');
+  const items = links.map(([href, label, reportHref]) => `        <li><a href="${escape(href)}">${escape(label)}</a>${reportHref ? ` · <a href="${escape(reportHref)}">report</a>` : ''}</li>`).join('\n');
   return `<!doctype html>
 ${generated}
 <html lang="cs">
@@ -70,14 +73,30 @@ async function prepare(dir) {
   const project = validateProject(await readJson(projectFile(dir)));
   const pagesDir = path.join(dir, 'pages');
   const entries = await readdir(pagesDir, { withFileTypes: true });
-  const links = entries
-    .filter(entry => entry.isFile() && entry.name !== 'index.html' && entry.name.endsWith('.html'))
-    .map(entry => {
-      const slug = entry.name.slice(0, -5);
-      if (!slugPattern.test(slug)) throw new Error(`Použij pomlčkový slug stránky: ${entry.name}`);
-      return [`./${entry.name}`, slug.replaceAll('-', ' ')];
-    })
-    .sort((a, b) => a[1].localeCompare(b[1], 'cs'));
+  const mdSlugs = new Set(
+    entries.filter(entry => entry.isFile() && entry.name.endsWith('.md')).map(entry => entry.name.slice(0, -3)),
+  );
+  const links = [];
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.html') || entry.name === 'index.html' || entry.name.endsWith(reportSuffix)) continue;
+    const slug = entry.name.slice(0, -5);
+    if (!slugPattern.test(slug)) throw new Error(`Použij pomlčkový slug stránky: ${entry.name}`);
+    let reportHref;
+    if (mdSlugs.has(slug)) {
+      const markdown = await readText(path.join(pagesDir, `${slug}.md`));
+      const reportName = `${slug}${reportSuffix}`;
+      await writeFile(path.join(pagesDir, reportName), renderReport({ markdown, project: project.title, pageHref: entry.name }));
+      reportHref = `./${reportName}`;
+    } else {
+      // Osiřelý report (zdrojový .md byl smazán nebo přejmenován) nenech
+      // viset jako mrtvý odkaz v rozcestníku.
+      await unlink(path.join(pagesDir, `${slug}${reportSuffix}`)).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+      });
+    }
+    links.push([`./${entry.name}`, slug.replaceAll('-', ' '), reportHref]);
+  }
+  links.sort((a, b) => a[1].localeCompare(b[1], 'cs'));
   const index = path.join(pagesDir, 'index.html');
   try {
     if (!(await lstat(index)).isFile() || !(await readText(index)).includes(generated)) {

@@ -39,7 +39,6 @@ Každý formulářový prvek skládej přes `Field`:
 | Situace | Komponenta |
 | --- | --- |
 | 2–5 voleb, mají být vidět | `RadioGroup` |
-| Málo voleb, šetříš místo, stačí nativní ovládání | `NativeSelect` |
 | Stylizovaný výběr, střední počet voleb | `Select` |
 | Mnoho voleb nebo potřeba hledání | `Combobox` |
 | Hledání jednoho záznamu ve velkém seznamu z API (zákazníci, účty, šablony) | `AsyncCombobox` |
@@ -71,7 +70,7 @@ Každý formulářový prvek skládej přes `Field`:
 ## Vzhled a stavy ovládání
 
 Principy z brand manuálu, hodnoty z tokenů — pravidla popisují skin komponent
-kitu (`Select`, `NativeSelect`, `Input`), ne nové API:
+kitu (`Select`, `Input`), ne nové API:
 
 - Okraj ovládání je **jemný neutrální** (`--input`) — žádný výrazný tmavý
   rámeček. Po výběru ani při ovládání klávesnicí se nepřidává dodatečný

@@ -125,6 +125,21 @@ if (exportBlock) {
 const exportsJson = JSON.stringify(exportNames, null, 2) + '\n';
 writeFileSync(path.join(runtimeDir, 'exports.json'), exportsJson);
 
+// --- 4. Katalog ikon ---------------------------------------------------
+// `iconNames` v `Icon.tsx` je `Object.keys(iconMap)` — po bundlu zůstává
+// jako čitelný objektový literál `var iconMap = { ... }`, ze kterého se dá
+// bezpečně vytáhnout seznam klíčů regexem (stejný přístup jako u exportů
+// výše), beze spouštění bundlu (ten má externí `react`).
+const iconNames = [];
+const iconMapBlock = uiModule.match(/var iconMap = \{([\s\S]*?)\n\};/)?.[1];
+if (iconMapBlock) {
+  for (const match of iconMapBlock.matchAll(/^\s*(?:"([^"]+)"|'([^']+)'|([\w-]+)):/gm)) {
+    iconNames.push(match[1] ?? match[2] ?? match[3]);
+  }
+}
+const iconsJson = JSON.stringify(iconNames, null, 2) + '\n';
+writeFileSync(path.join(runtimeDir, 'icons.json'), iconsJson);
+
 // --- 6. Manifest ------------------------------------------------------------
 
 const manifest = {
@@ -144,6 +159,7 @@ const manifest = {
     'ui.mjs': { bytes: uiModule.length },
     'kit.css': { bytes: kitCss.length },
     'exports.json': { count: exportNames.length, bytes: exportsJson.length },
+    'icons.json': { count: iconNames.length, bytes: iconsJson.length },
   },
 };
 writeFileSync(
@@ -156,6 +172,7 @@ mkdirSync(assetsDir, { recursive: true });
 copyFileSync(path.join(runtimeDir, 'ui.mjs'), path.join(assetsDir, 'carecloud.mjs'));
 copyFileSync(path.join(runtimeDir, 'kit.css'), path.join(assetsDir, 'carecloud.css'));
 copyFileSync(path.join(runtimeDir, 'exports.json'), path.join(assetsDir, 'exports.json'));
+copyFileSync(path.join(runtimeDir, 'icons.json'), path.join(assetsDir, 'icons.json'));
 // Guide do pluginu přenáší samostatný scripts/sync-guide.mjs.
 
 console.log('sync-ui: vygenerováno do runtime/');

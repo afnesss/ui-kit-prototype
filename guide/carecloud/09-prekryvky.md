@@ -40,6 +40,8 @@ Dialogy, menu, nápovědy a oznámení — co kdy použít a čemu se vyhnout.
 | Paleta příkazů ⌘K / vyhledávání akcí | `Command` |
 
 - `DropdownMenu` seskupuj přes `DropdownMenuGroup`/`DropdownMenuLabel`, destruktivní položky odděl `DropdownMenuSeparator` a označ destruktivní variantou.
+- Položky `DropdownMenu` mají výšku a odsazení jako položky `Select` (`min-h-9`, `px-3`), oddělovač je odsazený od okrajů menu (nevede přes celou šířku). Destruktivní akce patří na konec za oddělovač. Výchozí vzhled položek nepřepisuj.
+- Pravidla `DropdownMenu` platí všude, kde je použité: menu uživatele v `AppHeader`, akce řádku tabulky, akce karty. Ikony použij u všech položek menu, nebo u žádné.
 - `ContextMenu` je doplněk — stejné akce musí být dostupné i z viditelného menu.
 - `Command` používej pro globální hledání/paletu, typicky v `Dialog` (command palette vzor).
 

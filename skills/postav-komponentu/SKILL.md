@@ -40,6 +40,9 @@ Ověř exporty z projektového `ui/index.mjs` a skutečné tokeny vlastního kit
    sémantické tokeny, `cn()` pro `className`, `data-slot`, focus-visible,
    propojení label/control a klávesové ovládání. Barvy, fonty a radius
    nepiš mimo tokeny a škálu projektu. Texty předávej props/children.
+   Když skládáš jiné komponenty kitu, platí i jejich vlastní pravidla
+   z guide (pozadí a kontrast, velikost, varianty), např. `Logo`
+   v tmavém `Sidebar` má `tone="inverse"`.
 4. Ověř všechny požadované varianty a stavy, včetně disabled/invalid,
    focus a otevření/zavření, pokud dávají smysl. Dark režim ověř jen
    pokud patří do rozsahu; respektuj jeho projektový kontrakt.

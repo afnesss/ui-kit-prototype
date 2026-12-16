@@ -1,7 +1,7 @@
 # Roadmap: plugin pro HTML prototypy nad CareCloud UI kitem
 
 > Historie původního režimu. Aktuální implementace tvoří podstránky
-> online projektových webů. Viz kořenový `ROADMAP-PROJEKTOVY-WEB.md`.
+> online projektových webů. Viz kořenový `docs/ROADMAP-PROJEKTOVY-WEB.md`.
 
 
 Interní dokument správce pluginu; nedistribuuje se. Původně šlo o plugin

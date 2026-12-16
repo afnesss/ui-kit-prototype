@@ -52,6 +52,25 @@ i dodatečně nad existujícím kitem. Specialista si přečte svůj skill a jeh
 
 ## Delegace a vlastnictví práce
 
+Deleguj subagentům u větší, dobře oddělitelné dávky práce bez potřeby
+okamžité vizuální iterace (`postav-ui-kit` stavějící guide a více
+komponent najednou, `postav-ui-kit-docs` nad desítkami komponent,
+samostatný `postav-komponentu` v režimu `kit`). Zůstaň sólo (přečti
+skill a proveď jej sám) u interaktivního ladění jedné stránky s živou
+zpětnou vazbou od uživatele — typicky `prototypuj` po malých krocích
+(„uprav barvu", „zmenši hover", „oprav text"), kde by čekání na
+bezstavového subagenta po každém jednořádkovém požadavku jen přidalo
+režii bez přínosu. Pokud se v rámci jednoho zadání mění tvar práce
+(nejdřív velká dávka, pak drobné ladění), přepni režim mezi fázemi.
+
+Když prostředí subagenty nepodporuje nebo je nemáš k dispozici, pracuj
+sólo stejným postupem, jaký by jinak dostal subagent: přečti cílový
+`SKILL.md` a relevantní podklady (guide, existující stránky/komponenty),
+proveď kroky sám, a kontrolu i předání udělej podle sekcí „Kontrola a
+vracení práce" a „Komunikace a předání" níže. Sólo režim není provizorní
+odbočka s nižším nárokem na kvalitu — stejné body ověření a stejné
+výstupy platí bez ohledu na to, kdo práci provedl.
+
 1. Připrav krátký, sebeobsáhlý brief: požadavek uživatele a kritéria přijetí,
    zvolený guide/kit, cílový stack, skutečné cesty, vstupy a předchozí
    rozhodnutí, povolené soubory a očekávané ověření. Upozorni na existující
@@ -99,6 +118,9 @@ opravenou část i dotčené vazby. Neopakuj beze změny neúspěšné zadání;
 po dvou neúspěšných opravných kolech urči příčinu a změň konkrétní postup.
 Pokud chybí uživatelské rozhodnutí nebo prostředky, popiš blokaci a zeptej
 se jen na nezbytnou věc. Neodevzdávej známou chybu jako hotový výsledek.
+
+Po přijetí práce nad prototypem, komponentou nebo kitem zaznamenej poznatky
+podle `../vytvor-report/SKILL.md` — jde o odlehčený zápis, ne gate předání.
 
 ## Komunikace a předání
 

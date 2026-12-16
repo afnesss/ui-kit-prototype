@@ -32,6 +32,11 @@ adresář. Příkaz načte veřejný katalog z
 
 ## Lokální tvorba a úprava
 
+**Po každé úpravě stránky, komponenty nebo stylu spusť `prepare SLOŽKA`.**
+Bez něj zůstane rozcestník neaktuální a prohlížeč může servírovat starou
+cache verzi `.mjs`/`.css` souborů ze stejné URL — snadno se zapomene,
+přitom je to jediný krok, co drží verze a rozcestník konzistentní.
+
 1. Nový projekt založ příkazem `init SLOŽKA SLUG "NÁZEV"`. Přibalený
    CareCloud kit je výchozí. Pokud už projekt používá vlastní kit, navazuj
    na jeho browserový ESM vstup a styly a přizpůsob jim příklady a docs.
@@ -50,9 +55,12 @@ adresář. Příkaz načte veřejný katalog z
    HTML do `pages/` a použij krátký pomlčkový slug. Pro vlastní sdílenou
    komponentu přidej samostatný neminifikovaný `.mjs` soubor do `ui/`
    a exportuj jej z jeho vstupu. Přidej její ukázku do dokumentace.
-4. Spusť `prepare SLOŽKA`. Přegeneruje seznam podstránek se stejnou URL
-   napříč projektem a podle obsahu sjednotí `?v=` u CSS a JS v HTML,
-   import mapách i závislostech. Stejnou přípravu provádí `publish`.
+4. Spusť `prepare SLOŽKA` (viz zvýrazněné pravidlo výše). Přegeneruje
+   seznam podstránek se stejnou URL napříč projektem a podle obsahu
+   sjednotí `?v=` u CSS a JS v HTML, import mapách i závislostech. Pokud
+   má stránka vedle sebe stejnojmenný `.md` report (`pages/slug.md`),
+   `prepare` z něj vygeneruje `pages/slug-report.html` ve vzhledu kitu a
+   přidá na něj odkaz v rozcestníku. Stejnou přípravu provádí `publish`.
    Tokeny ručně nepřepisuj. Ověř relativní importy, odkazy, obsah a interakce.
    Respektuj případné omezení uživatele ohledně ověřování v prohlížeči.
 

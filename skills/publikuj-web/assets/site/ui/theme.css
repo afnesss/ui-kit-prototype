@@ -116,3 +116,69 @@ body {
   font-size: .85rem;
   overflow-wrap: anywhere;
 }
+
+/* Vygenerovaný report (project-web.mjs ze stejnojmenného .md) — typografie
+   pro prostý obsah markdownu uvnitř `.project-panel`. */
+.project-report h2 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin: 1.75rem 0 .5rem;
+}
+
+.project-report h2:first-child {
+  margin-top: 0;
+}
+
+.project-report h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 1.25rem 0 .4rem;
+}
+
+.project-report p {
+  margin: 0 0 .9rem;
+}
+
+.project-report ul {
+  margin: 0 0 .9rem;
+  padding-inline-start: 1.25rem;
+}
+
+.project-report li {
+  margin-block: .3rem;
+}
+
+.project-report li > ul {
+  margin-top: .3rem;
+}
+
+.project-report code {
+  background: var(--muted, #edf1f7);
+  border-radius: .3rem;
+  font-family: ui-monospace, monospace;
+  font-size: .85em;
+  padding: .1em .35em;
+}
+
+.project-report table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.project-report .project-report-table-scroll {
+  margin: 0 0 1.1rem;
+  overflow-x: auto;
+}
+
+.project-report th,
+.project-report td {
+  border: 1px solid var(--border, #dce1e8);
+  padding: .5rem .65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.project-report th {
+  background: var(--muted, #edf1f7);
+  font-weight: 650;
+}

@@ -36,6 +36,7 @@ Pravidla:
 
 - V komponentách a stránkách piš **sémantické utility** (`bg-card`, `text-foreground`), ne `bg-white` ani hex barvy — jinak skin a dark režim nefungují.
 - Brand plochy (hlavní sidebar, gradient akce) smí sahat přímo na `--cc-*` (`bg-[var(--cc-sidebar)]`, `var(--cc-gradient)`).
+- Barvy loga (`--cc-logo-*`) používá jen komponenta `Logo` a brand plochy za logem; nejsou to UI barvy.
 - Nový skin = přepsání `--cc-*` (případně sémantických tokenů) ve vlastním `:root` za importem `theme.css`. Komponenty se nemění.
 - Dark režim se zapíná třídou `.dark` na libovolném rodiči; tokeny pro dark jsou v `.dark` bloku `theme.css`.
 

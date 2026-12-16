@@ -67,3 +67,30 @@ pro Retina displej variantu samo nemění:
 - Text názvu je hotová vektorová kresba: prostrkání ani řez ručně neměň.
   Iniciály CC vycházejí z přesných křivek loga — volně překreslené dvojice
   C se nepoužívají.
+
+### Použití komponenty `Logo`
+
+- Logo vkládej vždy komponentou `Logo`, nikdy vlastním SVG, obrázkem ani
+  textem „CareCloud“. Na jedné obrazovce je nanejvýš jedno celé logo.
+- **Celé logo** (`variant="full"`) tam, kde je místo: hlavička sidebaru,
+  přihlášení, prázdné úvodní stavy. **Symbol** (`variant="symbol"`) tam,
+  kde místo není: sbalený sidebar, malé ikony aplikace.
+- **Tón podle skutečné barvy pozadí pod logem, ne podle motivu.** Světlá
+  plocha → `primary` (jednobarevně `ink`). Tmavá plocha → `inverse`.
+  Fotka nebo plná purpurová plocha → `white`. Jiné barvy ani efekty
+  (gradient, stín, průhlednost) nepoužívej.
+- **Plocha motivu** (`bg-background`, `bg-card`, `AppHeader`) mění barvu
+  se světlým a tmavým režimem: tón nezadávej, komponenta použije
+  `primary` a v tmavém režimu `inverse`. **Pevná plocha** (tmavý
+  `Sidebar` — `--sidebar` je tmavý v obou motivech, ink plocha, fotka,
+  brand dlaždice) barvu nemění: tón zadej vždy výslovně. Logo v sidebaru
+  je proto vždy `tone="inverse"`.
+- Po vložení ověř kontrast loga na skutečném pozadí ve světlém i tmavém
+  režimu. Logo, které splývá s pozadím, je chyba.
+- Velikost nastav přes `size` (výška v px), ne přes šířku a výšku třídami.
+  Kresbu pro malé velikosti (bez výřezu mráčku) volí komponenta sama
+  podle šířky — `simplified` přepisuj jen výjimečně.
+- V sidebaru: v rozbaleném celé logo, ve sbaleném symbol, oboje
+  `tone="inverse"`.
+- Barvy loga (`--cc-logo-*`) nejsou UI barvy: akce, odkazy a stavy
+  zůstávají na `primary` a sémantických tokenech.

@@ -38,11 +38,17 @@ Jedna obrazovka = nejvýše **jedno primární** tlačítko (`default`, gradient
 - Ikony: jedna vlevo před labelem; icon-only tlačítko vždy s přístupným názvem (`aria-label`/`Tooltip`).
 - Nepiš vlastní barevné varianty přes `bg-*` ani nepřidávej další základní barvy mimo schválenou sadu tokenů — nová barva znamená novou roli, ne novou třídu (viz varianta × barva v `02-barvy.md`).
 
+- Komponenta použitá uvnitř jiné komponenty nebo layoutu (např. `Logo` v `Sidebar`, `Badge` v `Table`) dál podléhá **svým vlastním pravidlům z guide**. Pravidla obou platí současně, rodič je nepřebíjí. Před vložením si pravidla vkládané komponenty přečti a ověř je v konkrétním kontextu: pozadí a kontrast v obou motivech, velikost a minimální rozměry, varianty.
+
+- Každý klikací prvek má kurzor `pointer` (tlačítka, odkazy, položky menu a výběru, taby, přepínače). Komponenty kitu a base vrstva `theme.css` to zajišťují; vlastní klikací prvek dostane `cursor-pointer`, nikdy `cursor-default`. Neaktivní prvek má `cursor-not-allowed` nebo žádnou interakci.
+
+- Vnořený zaoblený tvar → radius = vnější radius − odsazení, zaokrouhlený na token; nikdy stejný ani větší než rám (viz design zásady).
+
 ## Do / Don't
 
 - **Do**: sémantické tokeny (`bg-card`, `text-muted-foreground`), `cn()` pro skládání tříd, `data-icon` u ikon v tlačítkách.
-- **Don't**: hardcoded barvy a hex kódy mimo `--cc-*`/tokeny — rozbíjí skin a dark režim. Barvy grafů vždy z `--chart-*`.
-- **Do**: pole formuláře (`Input`, `Textarea`, `Select`, `Combobox`, `InputGroup`, `NativeSelect`) uvnitř šedé plochy (`bg-muted`, např. `RepeaterItem` nebo šedý blok se shrnutím) dostanou podklad povrchu `bg-card` (`--card` ← `--cc-surface`). Pole jsou jinak průhledná a se šedou plochou splývají. `RepeaterItem` to nastavuje sám.
+- **Don't**: hardcoded barvy a hex kódy mimo `--cc-*`/tokeny — rozbíjí skin a dark režim.
+- **Do**: pole formuláře (`Input`, `Textarea`, `Select`, `Combobox`, `InputGroup`, `Search`) mají vždy podklad povrchu `bg-card` (`--card` ← `--cc-surface`), ať leží kdekoli: na plátně stránky (`bg-background`), na šedé ploše (`bg-muted`, `RepeaterItem`, šedý blok se shrnutím) i v kartě. Kit to nastavuje sám, v tmavém režimu pole používají vlastní tmavý podklad. **Don't**: podklad pole nepřepisuj na `bg-transparent` ani na barvu plochy pod ním.
 - **Do**: `aria-label` u icon-only tlačítek, `FieldLabel` u každého pole, `DialogDescription` v dialogu.
 - **Don't**: placeholder jako label, tooltip pro povinnou informaci, toast pro chybu validace.
 - **Do**: české texty včetně `aria-label` a popisů; popisky tlačítek jako slovesa („Uložit koncept").

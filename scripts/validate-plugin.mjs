@@ -101,6 +101,9 @@ export async function validatePlugin(root = packageRoot) {
   if (!/function\s+Button|__name\([^,]+,\s*["']Button["']\)/.test(uiModule)) fail('carecloud.mjs: UI module must preserve component names');
   const exports = await json(`${projectAssets}/carecloud-ui/exports.json`);
   if (!Array.isArray(exports) || !exports.length || exports.some(x => typeof x !== 'string' || !x)) fail('exports.json: expected nonempty array of export names');
+  const iconNames = await json(`${projectAssets}/carecloud-ui/icons.json`);
+  if (!Array.isArray(iconNames) || !iconNames.length || iconNames.some(x => typeof x !== 'string' || !x)) fail('icons.json: expected nonempty array of icon names');
+  if (iconNames && !exports.includes('Icon')) fail('icons.json: carecloud.mjs must also export Icon that consumes these names');
   const docs = 'skills/postav-ui-kit-docs/assets/docs-template';
   for (const name of ['index.html', 'vite.config.ts', 'src/main.tsx']) await file(`${docs}/${name}`);
   const docsPackage = await json(`${docs}/package.json`);
